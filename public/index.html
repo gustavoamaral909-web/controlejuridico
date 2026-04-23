@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Controle Jurídico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --sidebar-bg: #1a2332;
+  --sidebar-hover: #243447;
+  --sidebar-active: #2e4a6e;
+  --accent: #c9a84c;
+  --accent-light: #f0d080;
+  --main-bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --text: #1a2332;
+  --text-light: #6b7a8d;
+  --danger: #c0392b;
+  --success: #27ae60;
+  --warning: #e67e22;
+  --gray: #95a5a6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  display: flex;
+  background: var(--main-bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+
+.sidebar {
+  width: 230px;
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  color: white;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+}
+
+.sidebar-logo {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 24px;
+  border-bottom: 1px solid #2e4a6e;
+  margin-bottom: 10px;
+}
+
+.sidebar-logo span { font-size: 22px; }
+
+.nav-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  color: #a0b0c0;
+  cursor: pointer;
+  border-radius: 8px;
+  text-align: left;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.nav-btn:hover { background: var(--sidebar-hover); color: white; }
+.nav-btn.active { background: var(--sidebar-active); color: var(--accent); }
+.nav-btn .icon { font-size: 16px; width: 20px; text-align: center; }
+
+
+.main {
+  margin-left: 230px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.topbar {
+  height: 64px;
+  background: var(--card-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  border-bottom: 2px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.logout-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.logout-btn:hover { opacity: 0.85; }
+
+
+.content {
+  padding: 24px 28px;
+  flex: 1;
+}
+
+
+.section { display: none; }
+.section.active { display: block; }
+
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card-mini {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card-mini h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.card-mini p {
+  color: var(--text-light);
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+.card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+
+.form-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="date"], input[type="number"], select {
+  padding: 10px 14px;
+  border: 1.5px solid #d0d8e4;
+  border-radius: 7px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #f8fafc;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+input[type="text"]:focus, input[type="date"]:focus,
+input[type="number"]:focus, select:focus {
+  border-color: var(--accent);
+  background: white;
+}
+
+input[type="text"] { flex: 1; min-width: 200px; }
+input[type="date"] { width: 160px; }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-add { background: var(--success); color: white; }
+.btn-add:hover { background: #219a52; }
+.btn-filter { background: #2980b9; color: white; }
+.btn-filter:hover { background: #2471a3; }
+.btn-reset { background: var(--gray); color: white; }
+.btn-reset:hover { background: #7f8c8d; }
+.btn-calc { background: var(--accent); color: #1a2332; font-weight: 700; }
+.btn-calc:hover { background: var(--accent-light); }
+
+
+#lista { list-style: none; }
+
+li.processo-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+
+li.processo-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+
+.processo-texto {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.processo-badge { width: 110px; text-align: center; }
+.processo-acoes { width: 40px; text-align: right; }
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.urgente { background: var(--danger); }
+.atencao { background: var(--warning); }
+.vencido { background: var(--gray); }
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.delete-btn:hover { opacity: 1; }
+
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+
+.calc-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.calc-card h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  margin-top: 12px;
+  display: block;
+}
+
+.calc-input {
+  width: 100%;
+}
+
+.calc-result {
+  margin-top: 16px;
+  background: #f0f7ee;
+  border: 1.5px solid #a8d5a2;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: none;
+}
+
+.calc-result.show { display: block; }
+
+.calc-result-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--success);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calc-result-value {
+  font-family: 'Merriweather', serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.calc-result-detail {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.oab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.oab-table th {
+  background: var(--sidebar-bg);
+  color: var(--accent);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.oab-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.oab-table tr:last-child td { border-bottom: none; }
+.oab-table tr:hover td { background: #f8fafc; }
+
+.divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <span>⚖️</span> Jurídico
+  </div>
+  <button class="nav-btn active" id="btn-processos" onclick="showSection('processos')">
+    <span class="icon">📁</span> Processos
+  </button>
+  <button class="nav-btn" id="btn-calculadora" onclick="showSection('calculadora')">
+    <span class="icon">🧮</span> Calculadora
+  </button>
+</div>
+
+<div class="main">
+
+  <div class="topbar">
+    <h3 id="topbar-title">Processos</h3>
+    <button class="logout-btn" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="content">
+
+    
+    <div class="section active" id="section-processos">
+
+      <div class="dashboard">
+        <div class="card-mini">
+          <h3 id="total">0</h3>
+          <p>Total</p>
+        </div>
+        <div class="card-mini">
+          <h3 id="urgentes">0</h3>
+          <p>Urgentes</p>
+        </div>
+        <div class="card-mini">
+          <h3 id="vencidos">0</h3>
+          <p>Vencidos</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Gerenciar Processos</h2>
+
+        <div class="form-group">
+          <input type="text" id="titulo" placeholder="Nome do processo">
+          <input type="date" id="prazo">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-add" onclick="criar()">+ Adicionar</button>
+          <button class="btn btn-filter" onclick="filtrarUrgentes()">🔴 Urgentes</button>
+          <button class="btn btn-reset" onclick="listar()">📋 Todos</button>
+        </div>
+
+        <ul id="lista"></ul>
+      </div>
+    </div>
+
+    
+    <div class="section" id="section-calculadora">
+
+      <div class="calc-grid">
+
+        
+        <div class="calc-card">
+          <h3>📊 % sobre o Valor da Causa</h3>
+          <span class="calc-label">Valor da causa (R$)</span>
+          <input type="number" class="calc-input" id="c1-valor" placeholder="Ex: 50000" min="0">
+          <span class="calc-label">Percentual (%)</span>
+          <input type="number" class="calc-input" id="c1-perc" placeholder="Ex: 20" min="0" max="100" step="0.1">
+          <br><br>
+          <button class="btn btn-calc" onclick="calcCausa()">Calcular</button>
+          <div class="calc-result" id="c1-result">
+            <div class="calc-result-label">Honorários estimados</div>
+            <div class="calc-result-value" id="c1-valor-result">—</div>
+            <div class="calc-result-detail" id="c1-detail"></div>
+          </div>
+        </div>
+
+        
+        <div class="calc-card">
+          <h3>🏆 % sobre o Êxito</h3>
+          <span class="calc-label">Valor ganho / obtido (R$)</span>
+          <input type="number" class="calc-input" id="c2-valor" placeholder="Ex: 30000" min="0">
+          <span class="calc-label">Percentual de êxito (%)</span>
+          <input type="number" class="calc-input" id="c2-perc" placeholder="Ex: 30" min="0" max="100" step="0.1">
+          <br><br>
+          <button class="btn btn-calc" onclick="calcExito()">Calcular</button>
+          <div class="calc-result" id="c2-result">
+            <div class="calc-result-label">Honorários de êxito</div>
+            <div class="calc-result-value" id="c2-valor-result">—</div>
+            <div class="calc-result-detail" id="c2-detail"></div>
+          </div>
+        </div>
+
+        
+        <div class="calc-card">
+          <h3>⏱️ Honorários por Hora</h3>
+          <span class="calc-label">Valor por hora (R$)</span>
+          <input type="number" class="calc-input" id="c3-hora" placeholder="Ex: 300" min="0">
+          <span class="calc-label">Horas trabalhadas</span>
+          <input type="number" class="calc-input" id="c3-horas" placeholder="Ex: 10" min="0" step="0.5">
+          <br><br>
+          <button class="btn btn-calc" onclick="calcHora()">Calcular</button>
+          <div class="calc-result" id="c3-result">
+            <div class="calc-result-label">Total a receber</div>
+            <div class="calc-result-value" id="c3-valor-result">—</div>
+            <div class="calc-result-detail" id="c3-detail"></div>
+          </div>
+        </div>
+
+        
+        <div class="calc-card">
+          <h3>📋 Referência OAB (Tabela Sugerida)</h3>
+          <p style="font-size:12px; color: var(--text-light); margin-bottom: 12px;">
+            Percentuais mínimos sugeridos pela OAB para honorários contratuais.
+          </p>
+          <table class="oab-table">
+            <thead>
+              <tr>
+                <th>Tipo de Causa</th>
+                <th>% Mínimo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Causas cíveis em geral</td><td>10% – 20%</td></tr>
+              <tr><td>Causas trabalhistas</td><td>20% – 30%</td></tr>
+              <tr><td>Causas previdenciárias</td><td>20% – 30%</td></tr>
+              <tr><td>Causas criminais</td><td>Valor fixo</td></tr>
+              <tr><td>Ações de cobrança</td><td>10% – 20%</td></tr>
+              <tr><td>Honorários de êxito</td><td>até 30%</td></tr>
+              <tr><td>Consultoria/hora</td><td>livre</td></tr>
+            </tbody>
+          </table>
+          <hr class="divider">
+          <p style="font-size:11px; color: var(--text-light);">
+            ⚠️ Os valores são referenciais. Consulte a tabela atualizada do seu estado na OAB.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+fetch('/auth/check').then(res => {
+  if (!res.ok) window.location.href = '/login.html';
+});
+
+async function logout() {
+  await fetch('/auth/logout', { method: 'POST' });
+  window.location.href = '/login.html';
+}
+
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.getElementById('btn-' + name).classList.add('active');
+  const titles = { processos: 'Processos', calculadora: 'Calculadora de Honorários' };
+  document.getElementById('topbar-title').innerText = titles[name];
+}
+
+
+const API = '/processos';
+
+async function listar() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  if (!Array.isArray(data)) {
+    console.error('Erro do servidor:', data);
+    return;
+  }
+
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+
+  let urgentes = 0, vencidos = 0;
+
+  data.forEach(p => {
+    const li = document.createElement('li');
+    li.className = 'processo-item';
+
+    li.innerHTML = `
+      <span class="processo-texto">${p.titulo} — ${p.prazo}</span>
+      <span class="processo-badge"></span>
+      <span class="processo-acoes"></span>
+    `;
+
+    const hoje = new Date();
+    const prazo = new Date(p.prazo);
+    const diff = Math.ceil((prazo - hoje) / (1000 * 60 * 60 * 24));
+
+    if (diff < 0) {
+      vencidos++;
+      const badge = document.createElement('span');
+      badge.className = 'badge vencido';
+      badge.innerText = 'VENCIDO';
+      li.querySelector('.processo-badge').appendChild(badge);
+    } else if (diff <= 2) {
+      urgentes++;
+      const badge = document.createElement('span');
+      badge.className = 'badge urgente';
+      badge.innerText = 'URGENTE';
+      li.querySelector('.processo-badge').appendChild(badge);
+    } else if (diff <= 5) {
+      const badge = document.createElement('span');
+      badge.className = 'badge atencao';
+      badge.innerText = 'ATENÇÃO';
+      li.querySelector('.processo-badge').appendChild(badge);
+    }
+
+    const btn = document.createElement('button');
+    btn.innerText = '🗑️';
+    btn.className = 'delete-btn';
+    btn.onclick = async () => {
+      await fetch(`${API}/${p.id}`, { method: 'DELETE' });
+      listar();
+    };
+
+    li.querySelector('.processo-acoes').appendChild(btn);
+    lista.appendChild(li);
+  });
+
+  document.getElementById('total').innerText = data.length;
+  document.getElementById('urgentes').innerText = urgentes;
+  document.getElementById('vencidos').innerText = vencidos;
+}
+
+async function criar() {
+  const titulo = document.getElementById('titulo').value;
+  const prazo = document.getElementById('prazo').value;
+  if (!titulo || !prazo) return alert('Preencha o nome e o prazo.');
+
+  await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ titulo, prazo })
+  });
+
+  document.getElementById('titulo').value = '';
+  document.getElementById('prazo').value = '';
+  listar();
+}
+
+async function filtrarUrgentes() {
+  const res = await fetch(API);
+  const data = await res.json();
+  if (!Array.isArray(data)) return;
+
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  const hoje = new Date();
+
+  data.filter(p => {
+    const prazo = new Date(p.prazo);
+    const diff = Math.ceil((prazo - hoje) / (1000 * 60 * 60 * 24));
+    return diff <= 2 && diff >= 0;
+  }).forEach(p => {
+    const li = document.createElement('li');
+    li.className = 'processo-item';
+    li.innerHTML = `
+      <span class="processo-texto">${p.titulo} — ${p.prazo}</span>
+      <span class="processo-badge"><span class="badge urgente">URGENTE</span></span>
+      <span class="processo-acoes"></span>
+    `;
+    lista.appendChild(li);
+  });
+}
+
+
+function fmt(val) {
+  return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function calcCausa() {
+  const valor = parseFloat(document.getElementById('c1-valor').value);
+  const perc = parseFloat(document.getElementById('c1-perc').value);
+  if (isNaN(valor) || isNaN(perc)) return alert('Preencha todos os campos.');
+  const result = valor * (perc / 100);
+  document.getElementById('c1-valor-result').innerText = fmt(result);
+  document.getElementById('c1-detail').innerText = `${perc}% sobre ${fmt(valor)}`;
+  document.getElementById('c1-result').classList.add('show');
+}
+
+function calcExito() {
+  const valor = parseFloat(document.getElementById('c2-valor').value);
+  const perc = parseFloat(document.getElementById('c2-perc').value);
+  if (isNaN(valor) || isNaN(perc)) return alert('Preencha todos os campos.');
+  const result = valor * (perc / 100);
+  document.getElementById('c2-valor-result').innerText = fmt(result);
+  document.getElementById('c2-detail').innerText = `${perc}% sobre ${fmt(valor)} obtidos`;
+  document.getElementById('c2-result').classList.add('show');
+}
+
+function calcHora() {
+  const hora = parseFloat(document.getElementById('c3-hora').value);
+  const horas = parseFloat(document.getElementById('c3-horas').value);
+  if (isNaN(hora) || isNaN(horas)) return alert('Preencha todos os campos.');
+  const result = hora * horas;
+  document.getElementById('c3-valor-result').innerText = fmt(result);
+  document.getElementById('c3-detail').innerText = `${horas}h × ${fmt(hora)}/h`;
+  document.getElementById('c3-result').classList.add('show');
+}
+
+listar();
+</script>
+
+</body>
+</html>
